@@ -1,0 +1,105 @@
+Mod 15 Project: Build a Scalable AI Chatbot
+Assignment: Build an AI Chatbot with Redis Caching
+---
+
+### 🎯 Objective
+
+Create an AI-powered chatbot using FastAPI that integrates Redis caching to improve response speed and reduce redundant API calls.
+
+---
+
+### 🧠 Functionality Requirements
+
+1. FastAPI Endpoint: /chat (POST)
+
+   * Accepts JSON input:
+
+     json
+
+     { "query": "User question" }
+
+     
+
+2. Redis Cache Integration:
+
+   * Before generating a response, check if the query already exists in Redis.
+
+    If cache hit* → return the cached response.
+
+    If cache miss* → call the AI generation function (can use a mock like "AI response to: {query}"), store it in Redis, and return it.
+
+3. Redis Expiration:
+
+   * Cached entries should expire after a set time (e.g., 10 minutes).
+
+4. Logging:
+
+   * Log cache hits and misses in the console.
+
+---
+
+### 🧩 Tech Stack
+
+* Backend: FastAPI
+
+* Cache: Redis
+
+* Language: Python 3.10+
+
+* Deployment (optional): Docker / Render
+
+---
+
+### 📦 Example Directory Structure
+
+ai-chatbot/
+
+│
+
+├── app/
+
+│   ├── main.py
+
+│   ├── cache.py
+
+│   └── ai_engine.py
+
+│
+
+├── requirements.txt
+
+└── Dockerfile
+
+---
+
+### 🧪 Example API Request
+
+POST /chat
+
+{
+
+  "query": "What is AI?"
+
+}
+
+### Example Response
+
+json
+
+{
+
+  "query": "What is AI?",
+
+  "response": "AI response to: What is AI?",
+
+  "cached": true
+
+}
+
+---
+
+### 📬 Deliverables
+
+* GitHub Repository Link
+
+* (Optional) Render or Dockerized Deployment URL
